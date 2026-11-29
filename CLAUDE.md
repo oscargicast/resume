@@ -83,8 +83,7 @@ and `\input`s sections in this order:
   `\cvSkill` macros — never `\cventry` (moderncv) or raw `tabular`.
 - Preserve UTF-8 (the preamble declares `\usepackage[utf8]{inputenc}`).
 - Do **not** re-introduce: `moderncv`, `\fancyhdr`, `\photo{}`,
-  `\quote{}`, multi-column layouts, or FontAwesome icons without visible
-  text. The skill lists the full rejection set.
+  `\quote{}`, multi-column layouts, or FontAwesome / icon fonts. The skill lists the full rejection set.
 - Target: **2 pages max** for this senior profile. Tune bullets first,
   spacing second — see the density-tuning section of the skill.
 - After any edit run `make clean && make` plus the

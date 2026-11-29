@@ -72,20 +72,16 @@ page count.
 
 \usepackage{tabularx}
 
-%% Decorative icons for the contact header. ATS-safe ONLY because every
-%% icon in the header sits next to visible URL/email/phone text — the
-%% icons are sugar, never the identifier itself.
-\usepackage{fontawesome5}
-
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
-  pdftitle={Oscar Giraldo Castillo - Senior Full-Stack Engineer Resume},
+  pdftitle={Oscar Giraldo Castillo - AI Engineer Resume},
   pdfauthor={Oscar Giraldo Castillo},
-  pdfsubject={Senior Backend Software Engineer},
-  pdfkeywords={Python, Django, FastAPI, PostgreSQL, Redis, AWS, Kubernetes,
-               Docker, distributed systems, microservices, MCP,
-               Model Context Protocol, LLM tooling, backend, event-driven,
-               Go, TypeScript, data engineering},
+  pdfsubject={AI Engineer},
+  pdfkeywords={AI Engineer, LLM agents, AI agents in production, RAG,
+               multi-agent, guardrails, context engineering, MCP,
+               Model Context Protocol, OpenTelemetry, AWS Bedrock,
+               LangGraph, Claude Code, Python, FastAPI, Django, Qdrant,
+               PostgreSQL, Docker, AWS, fintech},
   colorlinks=false, pdfborder={0 0 0}
 }
 \urlstyle{same}
@@ -203,12 +199,13 @@ Real usage from the repo:
   block at the top of `resume.tex`).
 - **Every `\href` has visible URL text, with `https://` stripped**:
   - ✅ `\href{https://linkedin.com/in/oscargicast}{linkedin.com/in/oscargicast}`
-  - ✅ `{\footnotesize\faLinkedin}\ \href{https://linkedin.com/in/oscargicast}{linkedin.com/in/oscargicast}`
-    (FontAwesome icon as decoration; the visible URL is still the full
-    identifier, so ATS extracts `linkedin.com/in/oscargicast`).
   - ❌ `\href{https://linkedin.com/in/oscargicast}{LinkedIn}` (label only)
-  - ❌ `\faLinkedin\ \href{https://linkedin.com/in/oscargicast}{}` (icon
-    with no visible text — Private Use Area glyph, parsers see nothing).
+  - ❌ `\href{https://linkedin.com/in/oscargicast}{}` (no visible text —
+    parsers see nothing).
+- **No icon fonts.** FontAwesome glyphs sit in the Unicode Private Use Area
+  and pdftotext extracts them as stray characters (verified 2026-11-26:
+  "ï linkedin...", "§ github..."). The header is plain text separated by
+  `\textbar`.
 - **Mainstream fonts only**: Latin Modern (current), TeX Gyre, Charter,
   Source Sans/Serif, IBM Plex, Inter, EB Garamond. No `fontspec` with
   display fonts.
@@ -268,19 +265,17 @@ an edit needs to update any of these, update it in `resume.tex` (header
 | Field     | Value                                         |
 |-----------|-----------------------------------------------|
 | Name      | Oscar Giraldo Castillo                        |
-| Title     | Senior Full-Stack Engineer                    |
-| Location  | Lima, Perú (remote)                           |
+| Title     | AI Engineer                                   |
+| Location  | Lima, Perú                                    |
 | Email     | oscar.gi.cast@gmail.com                       |
 | Phone     | +51 907 898 162                               |
 | LinkedIn  | linkedin.com/in/oscargicast                   |
 | GitHub    | github.com/oscargicast                        |
 | Blog      | oscargicast.com                               |
-| YouTube   | youtube.com/@devosqui                         |
 
-The header in `resume.tex` prefixes each field with a `fontawesome5`
-icon (`\faMapMarker*`, `\faEnvelope`, `\faPhone*`, `\faLinkedin`,
-`\faGithub`, `\faGlobe`, `\faYoutube`) at `\footnotesize`. Visible URL
-text always accompanies the icon — never add a field as icon-only.
+The header is plain text: location, email, phone on line 1; LinkedIn,
+GitHub, blog on line 2; fields separated by `\textbar`. Each URL is
+visible text inside `\href`.
 
 ## Build
 
@@ -469,10 +464,7 @@ Do not introduce any of these into `resume.tex`:
 - `\fancyhdr` / `\fancyhead` / `\fancyfoot` for any information the
   reader must keep.
 - `multicol`, `paracol`, `minipage`-based side-by-side layouts.
-- FontAwesome icons as the **sole** label for any contact field (icon-only
-  rows — the glyphs live in the Unicode Private Use Area, so parsers
-  extract nothing). Icons as decoration next to the full URL / email /
-  phone text are fine and are what the current header uses.
+- FontAwesome or any other icon font (see *No icon fonts*).
 - Decorative `\quote{...}` at the top of the document.
 - `\photo{...}` or any `\includegraphics` for a headshot.
 - `fontspec` with display fonts lacking complete Unicode CMAP tables.
