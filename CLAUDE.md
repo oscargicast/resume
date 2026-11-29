@@ -72,7 +72,6 @@ and `\input`s sections in this order:
 5. `sections/education.tex`
 6. `sections/certifications.tex`
 7. `sections/honors-awards.tex`
-8. `sections/languages.tex`
 
 ## Editing conventions
 

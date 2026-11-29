@@ -247,7 +247,6 @@ Exactly what `resume.tex` `\input`s, in this order:
 5. `sections/education.tex`
 6. `sections/certifications.tex`
 7. `sections/honors-awards.tex`
-8. `sections/languages.tex`
 
 Section files are LaTeX fragments — no `\documentclass`, no
 `\begin{document}`. They are not compilable standalone.
