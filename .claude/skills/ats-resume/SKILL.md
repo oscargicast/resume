@@ -118,11 +118,15 @@ title, so the whole hierarchy shares one color source:
 
 ```latex
 % \cvEntry{Title}{Dates}{Org}{Location}
+\makeatletter
+\let\cvOrigSection\section
+\renewcommand{\section}{\needspace{6\baselineskip}\cvOrigSection}
 \newcommand{\cvEntry}[4]{%
-  \needspace{4\baselineskip}%
+  \if@nobreak\else\needspace{4\baselineskip}\fi%
   \noindent\cvHeading{#1}\hfill #2 \\
   \textit{#3}\hfill \textit{#4}\par\vspace{2pt}%
 }
+\makeatother
 
 % \cvProject{Name}{Stack}{URL without scheme, e.g. "github.com/foo/bar"}
 % Empty third arg = no URL. The macro prepends https:// to the href

@@ -68,12 +68,17 @@
 \newcommand{\cvHonor}[2]{\cvHeading{#1:} #2}
 
 %% \cvEntry{Title}{Dates}{Org}{Location}
-%% \needspace: title + org lines + 2 bullet lines stay together.
+%% \needspace: a \section keeps 6 lines with its heading; an entry that does not
+%% follow a heading directly keeps title, org and 2 bullet lines together.
+\makeatletter
+\let\cvOrigSection\section
+\renewcommand{\section}{\needspace{6\baselineskip}\cvOrigSection}
 \newcommand{\cvEntry}[4]{%
-  \needspace{4\baselineskip}%
+  \if@nobreak\else\needspace{4\baselineskip}\fi%
   \noindent\cvHeading{#1}\hfill #2 \\
   \textit{#3}\hfill \textit{#4}\par\vspace{2pt}%
 }
+\makeatother
 
 %% \cvProject{Name}{Stack}{URL without scheme, e.g. "github.com/foo/bar"}
 %% Empty third arg = no URL. Visible text stays short (no https://); the
