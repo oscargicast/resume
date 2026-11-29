@@ -40,6 +40,7 @@
 \setcounter{secnumdepth}{0}
 
 \usepackage{tabularx}
+\usepackage{needspace} % keep an entry heading on the same page as its first lines
 
 %% hyperref LAST, with metadata some ATS and recruiters read.
 \usepackage[hidelinks]{hyperref}
@@ -67,7 +68,9 @@
 \newcommand{\cvHonor}[2]{\cvHeading{#1:} #2}
 
 %% \cvEntry{Title}{Dates}{Org}{Location}
+%% \needspace: title + org lines + 2 bullet lines stay together.
 \newcommand{\cvEntry}[4]{%
+  \needspace{4\baselineskip}%
   \noindent\cvHeading{#1}\hfill #2 \\
   \textit{#3}\hfill \textit{#4}\par\vspace{2pt}%
 }

@@ -83,7 +83,7 @@ and `\input`s sections in this order:
 - Preserve UTF-8 (the preamble declares `\usepackage[utf8]{inputenc}`).
 - Do **not** re-introduce: `moderncv`, `\fancyhdr`, `\photo{}`,
   `\quote{}`, multi-column layouts, or FontAwesome / icon fonts. The skill lists the full rejection set.
-- Target: **2 pages max** for this senior profile. Tune bullets first,
+- Target: 2 pages, **3 pages max** for this senior profile; keep 11pt. Tune bullets first,
   spacing second — see the density-tuning section of the skill.
 - After any edit run `make clean && make` plus the
   `pdffonts` / `pdftotext -layout` ATS checks described in the skill.

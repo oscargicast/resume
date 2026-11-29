@@ -71,6 +71,7 @@ page count.
 \setcounter{secnumdepth}{0}
 
 \usepackage{tabularx}
+\usepackage{needspace} % keep an entry heading on the same page as its first lines
 
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
@@ -118,6 +119,7 @@ title, so the whole hierarchy shares one color source:
 ```latex
 % \cvEntry{Title}{Dates}{Org}{Location}
 \newcommand{\cvEntry}[4]{%
+  \needspace{4\baselineskip}%
   \noindent\cvHeading{#1}\hfill #2 \\
   \textit{#3}\hfill \textit{#4}\par\vspace{2pt}%
 }

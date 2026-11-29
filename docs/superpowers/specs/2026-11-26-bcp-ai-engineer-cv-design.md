@@ -12,7 +12,7 @@
 |---|---|
 | Language | English. One source (`resume.tex`), no Spanish variant. |
 | Scope | Edit the master resume in place; the full-stack version stays in git history. |
-| Length | 2 pages. Approved cuts: Cometag NFC project, "Embedded & IoT" skills row, YouTube in header, Fabrimetal compacted to one bullet. |
+| Length | 2 pages preferred, 3 pages max (owner, 2026-11-28). Font stays 11pt; no content cut to fit. Approved cuts: Cometag NFC project, "Embedded & IoT" skills row, YouTube in header, Fabrimetal compacted to one bullet. |
 | Palo Alto bullets | Rewritten from code evidence (below), not from checkbox answers. |
 | Pana metrics | Publish "2,000+ users, 30%+ weekly growth" (owner's figures from the recruiter call; not in code). |
 | Incus VM fleet | Still a POC: write "load-tested", never "migrated" or "cut cost". |
